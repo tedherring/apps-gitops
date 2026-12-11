@@ -10,6 +10,10 @@ server:
     enabled: true
     size: 2Gi
     storageClass: local-path
+  service:
+    # LoadBalancer so pods on other k3d clusters reach Vault via
+    # host.k3d.internal:<port> (k3d publishes LB ports on the Docker host).
+    type: LoadBalancer
   resources:
     requests:
       cpu: 100m
