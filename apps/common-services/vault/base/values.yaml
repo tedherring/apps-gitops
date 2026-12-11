@@ -13,7 +13,13 @@ server:
   service:
     # LoadBalancer so pods on other k3d clusters reach Vault via
     # host.k3d.internal:<port> (k3d publishes LB ports on the Docker host).
+    # All three chart services share this type, so disable the HA
+    # active/standby selectors — they'd each try to bind the same hostPort.
     type: LoadBalancer
+    active:
+      enabled: false
+    standby:
+      enabled: false
   resources:
     requests:
       cpu: 100m
