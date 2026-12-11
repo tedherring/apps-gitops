@@ -1,0 +1,16 @@
+# TLS cert for Vault, issued by the private-ca ClusterIssuer (cert-manager,
+# platform cluster). Clients reach Vault as https://vault.local:8200 — add
+# `172.19.0.3 vault.local` to /etc/hosts (LB IP = platform node container IP,
+# changes on cluster recreate; see docs/clusters.md).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vault-tls
+  namespace: vault
+spec:
+  secretName: vault-tls
+  dnsNames:
+    - vault.local
+  issuerRef:
+    name: private-ca
+    kind: ClusterIssuer

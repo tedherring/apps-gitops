@@ -6,5 +6,5 @@
   "srcRepoURL": "https://helm.releases.hashicorp.com",
   "srcChart": "vault",
   "srcTargetRevision": "0.35.0",
-  "extraManifests": false
+  "extraManifests": true
 }
