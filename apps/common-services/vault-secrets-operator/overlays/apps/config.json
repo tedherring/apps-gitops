@@ -1,9 +1,0 @@
-{
-  "name": "vault-secrets-operator",
-  "cluster": "apps",
-  "namespace": "vault",
-  "releaseName": "vault-secrets-operator",
-  "srcRepoURL": "https://helm.releases.hashicorp.com",
-  "srcChart": "vault-secrets-operator",
-  "srcTargetRevision": "2.0.0"
-}
