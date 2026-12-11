@@ -1,2 +1,3 @@
 # Shared cert-manager values — applied to every cluster overlay.
-{}
+crds:
+  enabled: true
