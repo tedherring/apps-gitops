@@ -4,6 +4,9 @@ resources:
   - namespace.yaml
   - deployment.yaml
   - service.yaml
+  - vault-connection.yaml
+  - vault-auth.yaml
+  - vault-static-secret.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: hello-world

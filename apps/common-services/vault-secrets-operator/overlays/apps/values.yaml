@@ -1,0 +1,3 @@
+# apps-cluster overlay: Vault Secrets Operator pointing at the
+# platform-cluster Vault LoadBalancer IP (see docs/clusters.md).
+{}
