@@ -8,6 +8,4 @@ spec:
   mount: kubernetes
   kubernetes:
     role: hello-world
-    serviceAccountRef:
-      name: default
-      namespace: hello-world
+    serviceAccount: default
