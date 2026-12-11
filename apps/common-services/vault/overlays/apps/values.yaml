@@ -1,0 +1,8 @@
+# apps-cluster overlay: injector only, no Vault server.
+# Agents authenticate against the platform-cluster Vault via its
+# LoadBalancer IP (see docs/clusters.md — pod networking section).
+server:
+  enabled: false
+injector:
+  enabled: true
+  externalVaultAddr: "http://172.19.0.3:8200"
