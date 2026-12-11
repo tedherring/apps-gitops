@@ -1,0 +1,3 @@
+# apps-cluster overlay: cert-manager issues the webhook serving cert.
+certificate:
+  useCertManager: true

@@ -1,0 +1,2 @@
+# Shared vault-secrets-webhook values — applied to every cluster overlay.
+replicaCount: 1

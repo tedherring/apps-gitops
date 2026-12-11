@@ -1,0 +1,2 @@
+# Shared cert-manager values — applied to every cluster overlay.
+{}

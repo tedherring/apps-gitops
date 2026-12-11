@@ -1,0 +1,9 @@
+{
+  "name": "cert-manager",
+  "cluster": "platform",
+  "namespace": "cert-manager",
+  "releaseName": "cert-manager",
+  "srcRepoURL": "https://charts.jetstack.io",
+  "srcChart": "cert-manager",
+  "srcTargetRevision": "v1.21.3"
+}
