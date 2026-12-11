@@ -11,13 +11,17 @@ spec:
     metadata:
       labels:
         app: hello
+      annotations:
+        vault.security.banzaicloud.io/vault-addr: "http://172.19.0.3:8200"
+        vault.security.banzaicloud.io/vault-role: "hello-world"
+        vault.security.banzaicloud.io/vault-path: "kubernetes"
     spec:
       containers:
         - name: nginx
           image: nginx:1.27-alpine
-          envFrom:
-            - secretRef:
-                name: hello-world-config
+          env:
+            - name: GREETING
+              value: "vault:secret/data/apps/hello-world/config#greeting"
           ports:
             - containerPort: 80
           resources:
