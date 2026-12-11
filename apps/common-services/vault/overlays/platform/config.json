@@ -1,0 +1,9 @@
+{
+  "name": "vault",
+  "cluster": "platform",
+  "namespace": "vault",
+  "releaseName": "vault",
+  "srcRepoURL": "https://helm.releases.hashicorp.com",
+  "srcChart": "vault",
+  "srcTargetRevision": "0.35.0"
+}

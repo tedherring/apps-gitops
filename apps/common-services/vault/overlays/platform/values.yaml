@@ -1,0 +1,4 @@
+# platform-cluster-specific Vault values.
+# Layered on top of ../../base/values.yaml by the common-services
+# ApplicationSet ($values reference).
+{}

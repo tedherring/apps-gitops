@@ -1,0 +1,23 @@
+# Shared Vault helm values — applied to every cluster overlay.
+server:
+  ha:
+    enabled: true
+    replicas: 1
+    raft:
+      enabled: true
+      setNodeId: true
+  dataStorage:
+    enabled: true
+    size: 2Gi
+    storageClass: local-path
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+injector:
+  enabled: true
+ui:
+  enabled: true
