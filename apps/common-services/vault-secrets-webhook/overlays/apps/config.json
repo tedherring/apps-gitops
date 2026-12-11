@@ -3,7 +3,7 @@
   "cluster": "apps",
   "namespace": "vault",
   "releaseName": "vault-secrets-webhook",
-  "srcRepoURL": "oci://ghcr.io/bank-vaults/helm-charts",
-  "srcChart": "vault-secrets-webhook",
-  "srcTargetRevision": "1.23.1"
+  "srcRepoURL": "",
+  "srcChart": "",
+  "srcTargetRevision": ""
 }
