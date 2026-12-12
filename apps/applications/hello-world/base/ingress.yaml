@@ -3,8 +3,16 @@ kind: Ingress
 metadata:
   name: hello
 spec:
+  # Served on https://hello.apps.lab by the apps-cluster Traefik edge
+  # (Mac :443). TLS uses the *.lab wildcard cert — the wildcard-lab-tls
+  # secret must exist in this namespace (copied manually from the
+  # platform cluster; see platform-gitops docs/local-access.md).
+  tls:
+    - hosts:
+        - hello.apps.lab
+      secretName: wildcard-lab-tls
   rules:
-    - host: hello.lab
+    - host: hello.apps.lab
       http:
         paths:
           - path: /

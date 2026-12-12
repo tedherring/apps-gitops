@@ -1,6 +1,7 @@
-# Exposes the Vault UI/API through platform Traefik at
-# http://vault.lab:8080 (see platform-gitops docs/local-access.md).
-# The backend is HTTPS (vault-tls cert for vault.local, signed by
+# Exposes the Vault UI/API through platform Traefik, reached via the
+# apps-cluster edge at https://vault.platform.lab (see platform-gitops
+# docs/local-access.md). The backend is HTTPS (vault-tls cert for
+# vault.local, signed by
 # private-ca). Traefik picks the https scheme from the service port
 # name; the serverstransport/serversscheme annotations live on the
 # Service itself (set via server.service.annotations in
@@ -13,7 +14,7 @@ metadata:
   namespace: vault
 spec:
   rules:
-    - host: vault.lab
+    - host: vault.platform.lab
       http:
         paths:
           - path: /

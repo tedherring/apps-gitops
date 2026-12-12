@@ -1,5 +1,6 @@
-# Grafana UI at http://grafana.lab:8080 (platform Traefik published on
-# Mac :8080 — see platform-gitops docs/local-access.md). Backend is plain
+# Grafana UI at https://grafana.platform.lab via the apps-cluster edge
+# (platform Traefik receives it on :80 — see platform-gitops
+# docs/local-access.md). Backend is plain
 # HTTP so a standard Ingress suffices — no ServersTransport needed.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -7,7 +8,7 @@ metadata:
   name: grafana
 spec:
   rules:
-    - host: grafana.lab
+    - host: grafana.platform.lab
       http:
         paths:
           - path: /
