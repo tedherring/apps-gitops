@@ -14,10 +14,10 @@ spec:
     spec:
       containers:
         - name: forum-miner
-          # Built locally and imported into k3d (`k3d image import`) until
-          # Harbor + CI exists — see docs/runbook.md.
-          image: forum-miner:dev
-          imagePullPolicy: Never
+          # Built by forum-miner repo CI → GHCR. Requires the `ghcr` pull
+          # secret in this namespace (see docs/local-access.md).
+          image: ghcr.io/tedherring/forum-miner:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           resources:
