@@ -40,4 +40,4 @@ server:
     # trusts the private-ca root and sets SNI to vault.local.
     annotations:
       traefik.ingress.kubernetes.io/service.serversscheme: https
-      traefik.ingress.kubernetes.io/service.serverstransport: vault-tls-transport@kubernetescrd
+      traefik.ingress.kubernetes.io/service.serverstransport: vault-vault-tls-transport@kubernetescrd
