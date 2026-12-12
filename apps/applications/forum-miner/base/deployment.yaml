@@ -12,6 +12,8 @@ spec:
       labels:
         app: forum-miner
     spec:
+      imagePullSecrets:
+        - name: ghcr
       containers:
         - name: forum-miner
           # Built by forum-miner repo CI → GHCR. Requires the `ghcr` pull
