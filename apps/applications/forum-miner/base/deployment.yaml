@@ -29,7 +29,7 @@ spec:
               memory: 512Mi
           readinessProbe:
             httpGet:
-              path: /api/search?q=test
+              path: /healthz
               port: 8000
             initialDelaySeconds: 10
             periodSeconds: 30
