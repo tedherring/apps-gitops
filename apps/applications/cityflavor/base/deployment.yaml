@@ -43,4 +43,5 @@ spec:
             periodSeconds: 30
       volumes:
         - name: data
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: cityflavor-data
