@@ -1,6 +1,9 @@
 # platform-cluster-specific Vault values.
 # Layered on top of ../../base/values.yaml by the common-services
 # ApplicationSet ($values reference).
+global:
+  # Chart defaults this to true; false makes probes/env/ports use https.
+  tlsDisable: false
 server:
   ha:
     raft:
