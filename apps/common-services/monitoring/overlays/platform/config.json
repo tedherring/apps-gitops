@@ -1,0 +1,10 @@
+{
+  "name": "monitoring",
+  "cluster": "platform",
+  "namespace": "monitoring",
+  "releaseName": "monitoring",
+  "srcRepoURL": "https://prometheus-community.github.io/helm-charts",
+  "srcChart": "kube-prometheus-stack",
+  "srcTargetRevision": "96.0.0",
+  "extraManifests": true
+}
