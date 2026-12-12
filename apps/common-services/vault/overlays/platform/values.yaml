@@ -33,3 +33,11 @@ server:
   extraVolumes:
     - type: secret
       name: vault-tls
+  service:
+    # Traefik kubernetesingress annotations must live on the Service
+    # (not the Ingress) to affect the backend connection. serverstransport
+    # points at the ServersTransport in manifests/ingress.yaml, which
+    # trusts the private-ca root and sets SNI to vault.local.
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: https
+      traefik.ingress.kubernetes.io/service.serverstransport: vault-tls-transport@kubernetescrd

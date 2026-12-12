@@ -1,25 +1,16 @@
 # Exposes the Vault UI/API through platform Traefik at
 # http://vault.lab:8080 (see platform-gitops docs/local-access.md).
-# Backend is HTTPS (vault-tls cert, private-ca) — Traefik needs the
-# serversscheme annotation plus a ServersTransport that skips backend
-# cert verification (cert is for vault.local, signed by private-ca,
-# which is not in Traefik's trust store).
-apiVersion: traefik.io/v1alpha1
-kind: ServersTransport
-metadata:
-  name: vault-insecure
-  namespace: vault
-spec:
-  insecureSkipVerify: true
----
+# The backend is HTTPS (vault-tls cert for vault.local, signed by
+# private-ca). Traefik picks the https scheme from the service port
+# name; the serverstransport/serversscheme annotations live on the
+# Service itself (set via server.service.annotations in
+# overlays/platform/values.yaml) — Ingress-level service.* annotations
+# are ignored by the kubernetesingress provider.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: vault
   namespace: vault
-  annotations:
-    traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/service.serverstransport: vault-insecure@kubernetescrd
 spec:
   rules:
     - host: vault.lab
@@ -32,3 +23,16 @@ spec:
                 name: vault
                 port:
                   number: 8200
+---
+# Backend TLS trust for the Ingress above: verify Vault's cert against
+# the private-ca root (the ca.crt key of the vault-tls secret) and use
+# vault.local as SNI/serverName since the cert has no IP SANs.
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: vault-tls-transport
+  namespace: vault
+spec:
+  serverName: vault.local
+  rootCAs:
+    - secret: vault-tls
