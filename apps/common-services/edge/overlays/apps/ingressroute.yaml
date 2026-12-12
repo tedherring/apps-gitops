@@ -1,0 +1,37 @@
+# Edge TLS + routing for the apps cluster's Traefik (published on Mac
+# :80/:443 — the single public ingress for ALL *.lab hosts).
+#
+# TLS: the wildcard-lab-tls secret (issued by private-ca on the platform
+# cluster, copied here manually — see platform-gitops docs/local-access.md)
+# must exist in THIS namespace; TLSStore secrets are namespace-scoped.
+#
+# Routing: any <app>.platform.lab request is proxied to the platform
+# cluster's Traefik (Service platform-traefik -> 172.19.0.3:80) with the
+# Host header preserved, so platform-side Ingresses/IngressRoutes match on
+# the full <app>.platform.lab hostname. <app>.apps.lab hosts are served
+# directly by Traefik's Ingress provider from each app's Ingress.
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  name: default
+  namespace: edge
+spec:
+  defaultCertificate:
+    secretName: wildcard-lab-tls
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: platform-edge
+  namespace: edge
+spec:
+  entryPoints:
+    - web
+    - websecure
+  tls: {}
+  routes:
+    - match: HostRegexp(`^[a-z0-9-]+\.platform\.lab$`)
+      kind: Rule
+      services:
+        - name: platform-traefik
+          port: 80

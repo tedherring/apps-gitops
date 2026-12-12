@@ -1,0 +1,10 @@
+{
+  "name": "edge",
+  "cluster": "apps",
+  "namespace": "edge",
+  "releaseName": "",
+  "srcRepoURL": "",
+  "srcChart": "",
+  "srcTargetRevision": "",
+  "extraManifests": false
+}
