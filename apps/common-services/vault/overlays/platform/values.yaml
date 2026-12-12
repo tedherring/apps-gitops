@@ -1,4 +1,29 @@
 # platform-cluster-specific Vault values.
 # Layered on top of ../../base/values.yaml by the common-services
 # ApplicationSet ($values reference).
-{}
+server:
+  ha:
+    # Replaces the chart's default config wholesale — keep it in sync with
+    # `helm show values vault` if upgrading. TLS cert comes from the
+    # `vault-tls` Certificate (private-ca issuer) in this namespace.
+    config: |
+      ui = true
+
+      listener "tcp" {
+        tls_cert_file = "/vault/userconfig/vault-tls/tls.crt"
+        tls_key_file  = "/vault/userconfig/vault-tls/tls.key"
+        address = "[::]:8200"
+        cluster_address = "[::]:8201"
+      }
+
+      storage "raft" {
+        path = "/vault/data"
+        # Uncomment for Vault Enterprise redundancy zones (requires server.ha.raft.redundancyZones.enabled = true)
+        # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
+      }
+
+      service_registration "kubernetes" {}
+  # Mounts the vault-tls TLS secret at /vault/userconfig/vault-tls/
+  extraVolumes:
+    - type: secret
+      name: vault-tls
