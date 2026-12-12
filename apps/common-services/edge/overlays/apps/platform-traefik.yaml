@@ -1,38 +1,48 @@
-# Stand-in Service for the platform cluster's Traefik, so the apps-cluster
-# edge IngressRoute can forward *.platform.lab traffic to it. The endpoint
-# is the platform Traefik LoadBalancer IP on the shared docker network —
-# reachable from apps pods (verified). This IP is assigned by docker at
-# cluster creation; if the platform cluster is recreated, update the
-# EndpointSlice address here (see platform-gitops docs/runbook.md).
+# L4 proxy to the platform cluster's Traefik, so the apps-cluster edge
+# IngressRoute can forward *.platform.lab traffic to it.
 #
-# EndpointSlice (not v1 Endpoints) is used because it is the API
-# kube-proxy/EndpointSlice consumers actually read, and Traefik requires
-# the port NAME to match the Service port name ("web") to route traffic.
+# Why a proxy pod instead of a selector-less Service + manual
+# Endpoints/EndpointSlice: Argo CD excludes both endpoint resource kinds
+# from management (argocd-cm resource.exclusions), so they can't be
+# GitOps-managed. A real pod behind a selector Service is.
+#
+# The target IP is the platform Traefik LoadBalancer address on the
+# shared docker network — reachable from apps pods (verified). It is
+# assigned by docker at cluster creation; if the platform cluster is
+# recreated, update PLATFORM_TRAEFIK_ADDR below (runbook has details).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-traefik-proxy
+  namespace: edge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: platform-traefik-proxy
+  template:
+    metadata:
+      labels:
+        app: platform-traefik-proxy
+    spec:
+      containers:
+        - name: socat
+          image: alpine/socat:1.8.0.3
+          args:
+            - "TCP-LISTEN:8080,fork,reuseaddr"
+            - "TCP:172.19.0.3:80"
+          ports:
+            - containerPort: 8080
+---
 apiVersion: v1
 kind: Service
 metadata:
   name: platform-traefik
   namespace: edge
 spec:
+  selector:
+    app: platform-traefik-proxy
   ports:
     - name: web
       port: 80
-      targetPort: 80
----
-apiVersion: discovery.k8s.io/v1
-kind: EndpointSlice
-metadata:
-  name: platform-traefik
-  namespace: edge
-  labels:
-    kubernetes.io/service-name: platform-traefik
-addressType: IPv4
-ports:
-  - name: web
-    port: 80
-    protocol: TCP
-endpoints:
-  - addresses:
-      - 172.19.0.3
-    conditions:
-      ready: true
+      targetPort: 8080
