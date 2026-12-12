@@ -5,6 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - vault-ca-secret.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: hello-world

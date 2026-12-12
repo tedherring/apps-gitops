@@ -12,10 +12,17 @@ spec:
       labels:
         app: hello
       annotations:
-        vault.security.banzaicloud.io/vault-addr: "http://172.19.0.3:8200"
+        vault.security.banzaicloud.io/vault-addr: "https://vault.local:8200"
         vault.security.banzaicloud.io/vault-role: "hello-world"
         vault.security.banzaicloud.io/vault-path: "kubernetes"
+        vault.security.banzaicloud.io/vault-tls-secret: "vault-tls-ca"
     spec:
+      hostAliases:
+        # vault.local -> Vault LoadBalancer IP (platform node container IP;
+        # changes on cluster recreate — see docs/runbook.md full rebuild).
+        - ip: "172.19.0.3"
+          hostnames:
+            - vault.local
       containers:
         - name: nginx
           image: nginx:1.27-alpine
