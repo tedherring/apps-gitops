@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cityflavor
+spec:
+  # https://cityflavor.apps.lab via the apps-cluster Traefik edge.
+  # TLS uses the *.lab wildcard cert — wildcard-lab-tls must exist in this
+  # namespace (copied manually; see platform-gitops docs/local-access.md).
+  tls:
+    - hosts:
+        - cityflavor.apps.lab
+      secretName: wildcard-lab-tls
+  rules:
+    - host: cityflavor.apps.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cityflavor
+                port:
+                  number: 80
