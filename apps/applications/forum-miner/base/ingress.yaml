@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: forum-miner
+spec:
+  # https://forum-miner.apps.lab via the apps-cluster Traefik edge.
+  # TLS uses the *.lab wildcard cert — wildcard-lab-tls must exist in this
+  # namespace (copied manually; see platform-gitops docs/local-access.md).
+  tls:
+    - hosts:
+        - forum-miner.apps.lab
+      secretName: wildcard-lab-tls
+  rules:
+    - host: forum-miner.apps.lab
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forum-miner
+                port:
+                  number: 80

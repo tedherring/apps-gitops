@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forum-miner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forum-miner
+  template:
+    metadata:
+      labels:
+        app: forum-miner
+    spec:
+      containers:
+        - name: forum-miner
+          # Built locally and imported into k3d (`k3d image import`) until
+          # Harbor + CI exists — see docs/runbook.md.
+          image: forum-miner:dev
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /api/search?q=test
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
