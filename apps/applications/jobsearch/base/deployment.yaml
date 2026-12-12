@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jobsearch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jobsearch
+  template:
+    metadata:
+      labels:
+        app: jobsearch
+    spec:
+      imagePullSecrets:
+        - name: ghcr
+      containers:
+        - name: jobsearch
+          # Built by jobsearch repo CI → GHCR. Requires the `ghcr` pull
+          # secret in this namespace (see docs/local-access.md).
+          image: ghcr.io/tedherring/jobsearch:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: JOBSEARCH_DB
+              value: /data/jobsearch.db
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: jobsearch-data
